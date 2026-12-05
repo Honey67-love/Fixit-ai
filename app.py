@@ -10,7 +10,7 @@ CORS(app)
  
 # --- НАСТРОЙКИ ---
 # Ключ от Polza.ai (получи его в личном кабинете polza.ai)
-POLZA_API_KEY = "pza_I_tZWzdol4qllRCVrdkNML7bkLwNZmjC" 
+POLZA_API_KEY = "pza_6jf6PlBctASghefjPeOGNEeBRJF7y0NI" 
 # Модель Qwen (можно выбрать qwen2.5-vl-72b-instruct или другую доступную)
 MODEL_NAME = "qwen2.5-vl-72b-instruct"
  

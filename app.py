@@ -2,9 +2,11 @@ import os
 import base64
 from io import BytesIO
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 import requests
  
 app = Flask(__name__)
+CORS(app)
  
 # --- НАСТРОЙКИ ---
 # Ключ от Polza.ai (получи его в личном кабинете polza.ai)

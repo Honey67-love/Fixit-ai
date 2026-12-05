@@ -61,31 +61,33 @@ def webhook():
         }
  
         messages = [
+          {
+        "role": "system",
+        "content": "Ты — эксперт по ремонту вещей FixIt!."
+    },
+    {
+        "role": "user",
+        "content": [
+            {"type": "text", "text": description},
             {
-                "role": "system",
-                "content": "Ты — эксперт по ремонту вещей FixIt!. Проанализируй фото поломки и описание пользователя. Дай четкий ответ: что сломано, примерная стоимость ремонта, сложность починки и можно ли починить самостоятельно. Будь вежлив и полезен."
-            },
-            {
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": description},
-                    {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{image_base64}"}}
-                ]
+                "type": "image_url",
+                "image_url": {
+                    "url": f"data:image/jpeg;base64,{image_base64}",
+                    "detail": "low"
+                }
             }
         ]
- 
-        payload = {
-            "model": MODEL_NAME,
-            "messages": messages,
-            "max_tokens": 1000,
-            "temperature": 0.3
-        }
- 
-        # Отправляем запрос в Qwen
-        response = requests.post(url, json=payload, headers=headers, timeout=60)
-        response.raise_for_status()
-        
-        ai_answer = response.json()
+    }
+]
+
+payload = {
+    "model": MODEL_NAME,
+    "messages": messages,
+    "max_tokens": 1000,
+    "temperature": 0.3
+}
+          
+
         
         # Извлекаем текст ответа от ИИ
         reply_content = ai_answer.get('choices', [{}])[0].get('message', {}).get('content', 'Не удалось получить ответ от ИИ.')

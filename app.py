@@ -10,7 +10,7 @@ app = Flask(__name__)
 CORS(app)
 
 # --- НАСТРОЙКИ ---
-POLZA_API_KEY = "pza_I_tZWzdol4qllRCVrdkNML7bkLwNZmjC"  # <-- вставь свой ключ
+POLZA_API_KEY = "pza_6jf6PIBctASghefjPeOGNEeBRJF7yONI"  # <-- вставь свой ключ
 MODEL_NAME = "qwen2.5-vl-72b-instruct"
 
 def encode_image_to_base64(file_stream):

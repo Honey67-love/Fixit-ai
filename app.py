@@ -4,7 +4,8 @@ from io import BytesIO
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import requests
- 
+from PIL import Image
+
 app = Flask(__name__)
 CORS(app)
  
@@ -19,10 +20,14 @@ if POLZA_API_KEY == "ВАШ_КЛЮЧ_POLZA_AI":
     print("ОШИБКА: Не забудьте заменить ВАШ_КЛЮЧ_POLZA_AI на реальный ключ из личного кабинета Polza.ai!")
  
 def encode_image_to_base64(file_stream):
-    """Конвертирует файл изображения в строку base64"""
-    file_stream.seek(0)  # Сбрасываем указатель чтения файла в начало
-    return base64.b64encode(file_stream.read()).decode('utf-8')
- 
+ def encode_image_to_base64(file_stream):
+    """Конвертирует файл изображения в строку base64 с сжатием"""
+    img = Image.open(file_stream)
+    img.thumbnail((800, 800))  # Уменьшаем до 800x800
+    buffer = BytesIO()
+    img.save(buffer, format='JPEG', quality=70)  # Сжимаем JPEG с качеством 70%
+    buffer.seek(0)
+    return base64.b64encode(buffer.read()).decode('utf-8')
 @app.route('/webhook', methods=['POST'])
 def webhook():
     try:
